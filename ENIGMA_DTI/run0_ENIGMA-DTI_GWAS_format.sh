@@ -168,6 +168,7 @@ pgen_outdir=""
 #     ${COHORT}_subject_matching_report.txt → subject overlap report
 #==========================================================================
 outFolder=$HOME/enigma/DTI_GWAS/formatted
+outputFolder=$HOME/enigma/DTI_GWAS/output
 
 #==========================================================================
 # SUBJECT ID COLUMN
@@ -271,7 +272,8 @@ fi
 #=============================================================================
 # 0. Set up logging
 #=============================================================================
-LOGDIR="${outFolder}/logs"
+#LOGDIR="${outFolder}/logs"
+LOGDIR="${outputFolder}/logs"
 mkdir -p "${LOGDIR}"
 LOGFILE="${LOGDIR}/${COHORT}_run0.log"
 > "${LOGFILE}"
@@ -293,7 +295,9 @@ echo ""
 
 export ENIGMA_DATE="${date}"
 datafile_prefix=$(basename "${datafile}")
-mkdir -p "${outFolder}" "${outFolder}/QC_statistical"
+#mkdir -p "${outFolder}" "${outFolder}/QC_statistical"
+mkdir -p "${outFolder}" 
+mkdir -p "${outputFolder}/QC_statistical"
 
 #=============================================================================
 # 1. Check required software
